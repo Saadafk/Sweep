@@ -1,6 +1,6 @@
 from fastapi import FastAPI, Depends, HTTPException
 from sqlalchemy.orm import Session
-
+from app.classifier import classify
 from app.db import Base, engine, get_db
 from app.models import Ticket, TicketCreate, TicketOut, TicketUpdate
 Base.metadata.create_all(engine)
@@ -15,7 +15,14 @@ def health():
 
 @app.post("/tickets", response_model=TicketOut)
 def create_ticket(data: TicketCreate, db: Session = Depends(get_db)):
-    ticket = Ticket(title=data.title, description=data.description, requester=data.requester)
+    category, priority = classify(data.title + " " + data.description)
+    ticket = Ticket(
+        title=data.title,
+        description=data.description,
+        requester=data.requester,
+        category=category,
+        priority=priority,
+    )
     db.add(ticket)
     db.commit()
     db.refresh(ticket)
