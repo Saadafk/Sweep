@@ -2,8 +2,8 @@ import re
 
 CATEGORY_KEYWORDS = {
     "security": ["phishing", "virus", "hacked", "scam", "malware"],
-    "password": ["password", "locked out", "reset", "login", "log in"],
-    "hardware": ["printer", "monitor", "screen", "keyboard", "mouse", "laptop"],
+    "password": ["password", "locked out", "reset", "login", "log in", "2fa", "mfa"],
+    "hardware": ["printer", "monitor", "screen", "keyboard", "mouse", "laptop", "headset", "dock"],
     "network": ["wifi", "internet", "network", "vpn", "offline"],
     "access": ["access", "permission", "shared folder", "new employee"],
     "software": ["install", "update", "outlook", "excel", "teams", "crash", "error"],

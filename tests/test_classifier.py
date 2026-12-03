@@ -34,3 +34,9 @@ def test_normal_is_medium():
 def test_whole_words_only():
     category, priority = classify("The request was approved")
     assert category == "other"
+
+
+
+def test_headset_is_hardware():
+    category, priority = classify("My headset has no sound")
+    assert category == "hardware"
