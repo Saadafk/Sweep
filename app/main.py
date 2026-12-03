@@ -30,8 +30,11 @@ def create_ticket(data: TicketCreate, db: Session = Depends(get_db)):
 
 
 @app.get("/tickets", response_model=list[TicketOut])
-def list_tickets(db: Session = Depends(get_db)):
-    return db.query(Ticket).order_by(Ticket.id.desc()).all()
+def list_tickets(status: str | None = None, db: Session = Depends(get_db)):
+    query = db.query(Ticket)
+    if status is not None:
+        query = query.filter(Ticket.status == status)
+    return query.order_by(Ticket.id.desc()).all()
 
 @app.get("/tickets/{ticket_id}", response_model=TicketOut)
 def get_ticket(ticket_id: int, db: Session = Depends(get_db)):
