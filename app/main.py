@@ -1,8 +1,11 @@
 from fastapi import FastAPI, Depends, HTTPException
 from sqlalchemy.orm import Session
-from app.classifier import classify
+from app.classifier import sort_ticket
 from app.db import Base, engine, get_db
 from app.models import Ticket, TicketCreate, TicketOut, TicketUpdate
+from dotenv import load_dotenv
+
+load_dotenv()
 Base.metadata.create_all(engine)
 
 app = FastAPI(title="Sweep")
@@ -15,7 +18,8 @@ def health():
 
 @app.post("/tickets", response_model=TicketOut)
 def create_ticket(data: TicketCreate, db: Session = Depends(get_db)):
-    category, priority = classify(data.title + " " + data.description)
+    category, priority, method = sort_ticket(data.title, data.description)
+    print("ticket sorted by", method)
     ticket = Ticket(
         title=data.title,
         description=data.description,

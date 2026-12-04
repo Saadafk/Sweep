@@ -2,3 +2,5 @@ fastapi
 uvicorn
 sqlalchemy
 pytest
+httpx
+python-dotenv

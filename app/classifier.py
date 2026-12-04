@@ -1,4 +1,8 @@
+import json
+import os
 import re
+
+import httpx
 
 CATEGORY_KEYWORDS = {
     "security": ["phishing", "virus", "hacked", "scam", "malware"],
@@ -41,3 +45,50 @@ def classify(text):
                 priority = "low"
 
     return best_category, priority
+
+CATEGORIES = ["password", "hardware", "software", "network", "access", "security", "other"]
+PRIORITIES = ["low", "medium", "high"]
+
+
+def classify_with_ai(title, description):
+    api_key = os.getenv("GEMINI_API_KEY")
+    model = os.getenv("GEMINI_MODEL", "gemini-flash-lite-latest")
+
+    prompt = (
+        "You are an IT helpdesk assistant. Sort this support ticket.\n"
+        "Categories: " + ", ".join(CATEGORIES) + "\n"
+        "Priorities: high (someone cant work, many users or security), "
+        "medium (a problem with a workaround), low (a question or small request).\n"
+        'Answer only with JSON like {"category": "network", "priority": "high"}\n'
+        "Title: " + title + "\n"
+        "Description: " + description
+    )
+
+    url = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent"
+    body = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"responseMimeType": "application/json", "temperature": 0},
+    }
+    response = httpx.post(url, headers={"x-goog-api-key": api_key}, json=body, timeout=15)
+    response.raise_for_status()
+
+    answer = response.json()["candidates"][0]["content"]["parts"][0]["text"]
+    data = json.loads(answer)
+    category = data["category"].lower()
+    priority = data["priority"].lower()
+
+    if category not in CATEGORIES or priority not in PRIORITIES:
+        raise ValueError("AI gave an answer we dont know: " + answer)
+    return category, priority
+
+
+def sort_ticket(title, description):
+    if os.getenv("GEMINI_API_KEY"):
+        try:
+            category, priority = classify_with_ai(title, description)
+            return category, priority, "ai"
+        except Exception as e:
+            print("AI failed, using keywords instead:", e)
+
+    category, priority = classify(title + " " + description)
+    return category, priority, "keywords"
