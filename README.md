@@ -1,3 +1,5 @@
+# Sweep
+
 Hello
 Welcome to the birth of SWEEP, an automatic ticketing system that uses a mix of AI and hardset rules to make your work efficient.
 
@@ -7,6 +9,8 @@ Welcome to the birth of SWEEP, an automatic ticketing system that uses a mix of 
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
+cp .env.example .env
+# add your Gemini key to .env
 uvicorn app.main:app --reload
 ```
 
@@ -18,3 +22,4 @@ Then open http://localhost:8000/docs to try the API.
 - list all tickets
 - view one ticket
 - update a ticket's status, category or priority
+- sorts each ticket by category and priority with the Gemini API, and falls back to keyword rules if the AI fails
