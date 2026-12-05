@@ -64,3 +64,23 @@ def update_ticket(ticket_id: int, data: TicketUpdate, db: Session = Depends(get_
     db.commit()
     db.refresh(ticket)
     return ticket
+
+@app.get("/stats")
+def stats(db: Session = Depends(get_db)):
+    tickets = db.query(Ticket).all()
+
+    by_category = {}
+    by_priority = {}
+    open_count = 0
+    for ticket in tickets:
+        by_category[ticket.category] = by_category.get(ticket.category, 0) + 1
+        by_priority[ticket.priority] = by_priority.get(ticket.priority, 0) + 1
+        if ticket.status == "open":
+            open_count += 1
+
+    return {
+        "total": len(tickets),
+        "open": open_count,
+        "by_category": by_category,
+        "by_priority": by_priority,
+    }
