@@ -1,4 +1,5 @@
 from fastapi import FastAPI, Depends, HTTPException
+from app.knowledge import suggest_article
 from sqlalchemy.orm import Session
 from app.classifier import sort_ticket
 from app.db import Base, engine, get_db
@@ -84,3 +85,14 @@ def stats(db: Session = Depends(get_db)):
         "by_category": by_category,
         "by_priority": by_priority,
     }
+
+@app.get("/tickets/{ticket_id}/suggestion")
+def get_suggestion(ticket_id: int, db: Session = Depends(get_db)):
+    ticket = db.get(Ticket, ticket_id)
+    if ticket is None:
+        raise HTTPException(status_code=404, detail="Ticket not found")
+
+    article = suggest_article(ticket.category)
+    if article is None:
+        return {"message": "No help article for this category yet"}
+    return article
