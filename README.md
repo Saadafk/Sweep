@@ -23,3 +23,7 @@ Then open http://localhost:8000/docs to try the API.
 - view one ticket
 - update a ticket's status, category or priority
 - sorts each ticket by category and priority with the Gemini API, and falls back to keyword rules if the AI fails
+- shows stats: total and open tickets, counts by category and priority
+- suggests a help article for each ticket
+- sample tickets script: python -m scripts.seed
+- tests run automatically on GitHub Actions
