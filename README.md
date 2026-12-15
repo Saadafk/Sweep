@@ -27,3 +27,5 @@ Then open http://localhost:8000/docs to try the API.
 - suggests a help article for each ticket
 - sample tickets script: python -m scripts.seed
 - tests run automatically on GitHub Actions
+
+-Also added docker yml and trying to configure that tonight
