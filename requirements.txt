@@ -4,3 +4,4 @@ sqlalchemy
 pytest
 httpx
 python-dotenv
+psycopg[binary]
