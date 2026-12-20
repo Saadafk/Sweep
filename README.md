@@ -31,3 +31,4 @@ Then open http://localhost:8000/docs to try the API.
 -Also added docker yml and trying to configure that tonight
 
 - trying to make the UI 20-12-2026
+- also cleaned up the code
