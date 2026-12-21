@@ -6,7 +6,24 @@ API_URL = "http://localhost:8000"
 
 st.title("Sweep")
 st.write("IT helpdesk tickets, sorted automatically")
+with st.sidebar.form("new_ticket", clear_on_submit=True):
+    st.header("New ticket")
+    title = st.text_input("Title")
+    description = st.text_area("Description")
+    requester = st.text_input("Your name")
+    sent = st.form_submit_button("Submit")
 
+if sent:
+    response = httpx.post(API_URL + "/tickets", json={
+        "title": title,
+        "description": description,
+        "requester": requester,
+    })
+    if response.status_code == 200:
+        ticket = response.json()
+        st.sidebar.success("Ticket #" + str(ticket["id"]) + " sorted as " + ticket["category"] + " / " + ticket["priority"])
+    else:
+        st.sidebar.error("Please fill in all fields (title needs at least 3 letters)")
 stats = httpx.get(API_URL + "/stats").json()
 col1, col2 = st.columns(2)
 col1.metric("Total tickets", stats["total"])
