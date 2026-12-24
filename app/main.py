@@ -27,6 +27,7 @@ def create_ticket(data: TicketCreate, db: Session = Depends(get_db)):
         requester=data.requester,
         category=category,
         priority=priority,
+        classified_by=method,
     )
     db.add(ticket)
     db.commit()

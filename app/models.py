@@ -16,6 +16,7 @@ class Ticket(Base):
     category = Column(String(20), default="other")
     priority = Column(String(10), default="medium")
     status = Column(String(20), default="open")
+    classified_by = Column(String(20), default="keywords")
     created_at = Column(DateTime, default=datetime.now)
 
 class TicketCreate(BaseModel):
@@ -31,6 +32,7 @@ class TicketOut(BaseModel):
     category: str
     priority: str
     status: str
+    classified_by: str
     created_at: datetime
 
     model_config = {"from_attributes": True}

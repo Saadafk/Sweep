@@ -24,6 +24,7 @@ for title, description, requester in SAMPLE_TICKETS:
         requester=requester,
         category=category,
         priority=priority,
+        classified_by=method,
     )
     db.add(ticket)
     print(title, "->", category, priority, "(" + method + ")")
