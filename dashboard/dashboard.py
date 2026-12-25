@@ -35,5 +35,9 @@ col4.subheader("By priority")
 col4.bar_chart(pd.Series(stats["by_priority"]))
 
 st.subheader("All tickets")
-tickets = httpx.get(API_URL + "/tickets").json()
-st.dataframe(tickets)
+status = st.selectbox("Show", ["all", "open", "in_progress", "closed"])
+if status == "all":
+    tickets = httpx.get(API_URL + "/tickets").json()
+else:
+    tickets = httpx.get(API_URL + "/tickets", params={"status": status}).json()
+    st.dataframe(tickets)
