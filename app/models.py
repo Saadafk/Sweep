@@ -4,7 +4,7 @@ from sqlalchemy import Column, Integer, String, Text, DateTime
 
 from pydantic import BaseModel, Field
 from app.db import Base
-
+from typing import Literal
 
 class Ticket(Base):
     __tablename__ = "tickets"
@@ -38,6 +38,6 @@ class TicketOut(BaseModel):
     model_config = {"from_attributes": True}
 
 class TicketUpdate(BaseModel):
-    category: str | None = None
-    priority: str | None = None
-    status: str | None = None
+    category: Literal["security", "password", "hardware", "network", "access", "software", "other"] | None = None
+    priority: Literal["low", "medium", "high"] | None = None
+    status: Literal["open", "in_progress", "closed"] | None = None

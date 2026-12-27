@@ -49,3 +49,9 @@ def test_close_a_ticket():
     response = client.patch(f"/tickets/{ticket_id}", json={"status": "closed"})
     assert response.status_code == 200
     assert response.json()["status"] == "closed"
+
+
+
+def test_bad_status_is_422():
+    response = client.patch("/tickets/1", json={"status": "banana"})
+    assert response.status_code == 422
