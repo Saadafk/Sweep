@@ -41,3 +41,17 @@ if status == "all":
 else:
     tickets = httpx.get(API_URL + "/tickets", params={"status": status}).json()
     st.dataframe(tickets)
+
+st.subheader("Update a ticket")
+
+with st.form("update_ticket"):
+    ticket_id = st.number_input("Ticket id", min_value=1, step=1)
+    new_status = st.selectbox("New status", ["open", "in_progress", "closed"])
+    save = st.form_submit_button("Save")
+
+if save:
+    response = httpx.patch(API_URL + f"/tickets/{int(ticket_id)}", json={"status": new_status})
+    if response.status_code == 200:
+        st.success(f"Ticket #{int(ticket_id)} is now {new_status}")
+    else:
+        st.error("Could not find that ticket")
