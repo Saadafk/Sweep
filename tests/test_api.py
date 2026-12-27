@@ -30,3 +30,22 @@ def test_stats_has_all_numbers():
 def test_suggestion_for_missing_ticket_is_404():
     response = client.get("/tickets/999999/suggestion")
     assert response.status_code == 404
+
+
+
+def test_update_missing_ticket_is_404():
+    response = client.patch("/tickets/999999", json={"status": "closed"})
+    assert response.status_code == 404
+
+
+def test_close_a_ticket():
+    new = client.post("/tickets", json={
+        "title": "Mouse not working",
+        "description": "my mouse stopped working",
+        "requester": "test",
+    })
+    ticket_id = new.json()["id"]
+
+    response = client.patch(f"/tickets/{ticket_id}", json={"status": "closed"})
+    assert response.status_code == 200
+    assert response.json()["status"] == "closed"
