@@ -1,6 +1,7 @@
 # Sweep
 
 Sweep is a small helpdesk tool that sorts IT tickets for you. You send in a ticket, and it decides what kind of problem it is (password, hardware, network...) and how urgent it is. It uses AI for that, and if the AI is down or slow, it falls back to simple keyword rules so no ticket gets lost.
+![Sweep dashboard](docs/dashboard.png)
 
 ## Why I made it
 
