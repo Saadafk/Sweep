@@ -16,6 +16,9 @@ During my IT internship people would email or call me with problems all day, and
 - a dashboard with the numbers, charts, all tickets and a form to send a new one
 - runs with Docker Compose and PostgreSQL
 - tests run on every push with GitHub Actions
+- Saves whether the AI or the keyword rules sorted each ticket
+- Dashboard lets you filter tickets by status and close or update them
+- Only accepts real status, category and priority values (anything else gets a 422)
 
 ## Running it
 
@@ -51,6 +54,8 @@ It opens on http://localhost:8501
 
 ```
 docker compose up --build
+
+Make sure Docker Desktop is open first. Stop it with Ctrl+C, then `docker compose down`.
 ```
 
 **Tests:**
