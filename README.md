@@ -56,9 +56,9 @@ It opens on http://localhost:8501
 
 ```
 docker compose up --build
-
-Make sure Docker Desktop is open first. Stop it with Ctrl+C, then `docker compose down`.
 ```
+
+Make sure Docker Desktop is open first. Stop it with Ctrl+C, then run `docker compose down`.
 
 **Tests:**
 
